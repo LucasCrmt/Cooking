@@ -203,6 +203,9 @@ const MIGRATIONS: string[] = [
   ALTER TABLE ratings ALTER COLUMN stars TYPE real;
   ALTER TABLE ratings ADD CONSTRAINT ratings_stars_check CHECK (stars BETWEEN 0.5 AND 5 AND stars * 2 = round(stars * 2));
   `,
+  /* each device picks how long it stays signed in without activity */ `
+  ALTER TABLE sessions ADD COLUMN idle_days integer NOT NULL DEFAULT 30;
+  `,
 ];
 
 export async function migrate() {
