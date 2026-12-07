@@ -43,6 +43,9 @@ export const UPDATE_CHECK = flag("UPDATE_CHECK", true);
 /** The importer fetches recipe pages and photos from other sites. */
 export const IMPORT_ENABLED = flag("IMPORT_ENABLED", true);
 
+/** Where Basket, the household shopping list, is: recipes get a "Shopping list" button that sends ingredients there. */
+export const BASKET_URL = process.env.BASKET_URL?.trim().replace(/\/+$/, "") || null;
+
 /** Largest photo kept (imported or uploaded). */
 export const IMAGE_MAX_BYTES = Math.max(1, Number(process.env.IMAGE_MAX_MB ?? 8)) * 1024 * 1024;
 

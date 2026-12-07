@@ -39,6 +39,7 @@ are personal.
 - **Share**: send a recipe to someone in the household with a note (it lands in their "Shared with me", with a count of new ones), or turn on a public link (`/s/<token>`) that shows it read-only to anyone, without an account, until you turn it off.
 - **Several sources per recipe**: the blog, the video it comes from, "Grandma's notebook", each with its icon; filter the cookbook by source.
 - **Cook from it**: servings stepper that rescales quantities (`200 g` → `250 g`, `½` → `¾`), tick off ingredients and steps, the screen stays on.
+- **Shopping list**: with `BASKET_URL` set, "Shopping list" on a recipe lets you pick the servings and the ingredients to buy, then opens them in [Basket](https://github.com/LucasCrmt/basket), the household shopping list (in the URL fragment: no shared API or account).
 - **Plan recipes into your calendar**: "Plan" on a recipe puts it on a day and a meal, with a note. The calendar itself is Google Calendar (Apple Calendar, Outlook): subscribe it to your private `.ics` address from Settings → Data (`/api/public/calendar/<token>.ics`, renewable or off), or download an `.ics` file. Plans are private: nobody else sees yours. Claude can plan recipes too.
 - **Equipment**: tick what a recipe needs (oven, blender, stand mixer, airfryer, Thermomix…; imports guess it from the steps), then filter "with" or "without" it ("sans four").
 - **Photos**: choose a file, paste one (button or `Ctrl+V` in the editor) or drop it on the photo.
@@ -141,6 +142,7 @@ Set in `server/.env` (documented in `server/.env.example`):
 | `OIDC_ALLOWED_GROUPS` / `OIDC_ADMIN_GROUPS` | no | Group-based access and admin rights |
 | `DEV_LOGIN_USER` | no | Development sign-in, honoured only on `http://localhost` |
 | `IMPORT_ENABLED` | no | Turn the importer off (`false`) |
+| `BASKET_URL` | no | [Basket](https://github.com/LucasCrmt/basket), the household shopping list: adds a "Shopping list" button to recipes |
 | `IMAGE_MAX_MB` | no | Largest photo kept (default 8) |
 | `CLIENT_IP_HEADER` | no | Visitor IP header behind a proxy (rate limits) |
 | `UPDATE_CHECK` | no | Look for new releases on GitHub (default `true`) |

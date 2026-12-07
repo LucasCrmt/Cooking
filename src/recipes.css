@@ -1217,3 +1217,30 @@ button.diet-label:hover {
   filter: brightness(0.95);
   text-decoration: underline;
 }
+
+/* "Shopping list" (sending ingredients to Basket) */
+.shopping-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.shopping-list {
+  max-height: 50vh;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+.ingredient.unselected .ingredient-text {
+  color: var(--text-faint);
+}
+.export-ingredients {
+  margin-top: 12px;
+  width: 100%;
+  justify-content: center;
+  border: 1px dashed var(--border-strong);
+}
+@media print {
+  .export-ingredients {
+    display: none;
+  }
+}

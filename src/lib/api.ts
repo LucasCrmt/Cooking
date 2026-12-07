@@ -59,6 +59,8 @@ export interface ServerInfo {
   oidc: { name: string } | null;
   version: string;
   importEnabled: boolean;
+  /** Basket, the household shopping list (BASKET_URL), if set. */
+  basketUrl: string | null;
 }
 
 export type SourceKind = "web" | "instagram" | "tiktok" | "youtube" | "facebook" | "pinterest" | "other";

@@ -9,17 +9,18 @@ import { headingText, isHeading, scaleIngredient, totalOf } from "../lib/recipes
 import { useSettings } from "../lib/settings";
 import { ConfirmDialog, Dialog, useToast } from "./common";
 import { ShareDialog } from "./ShareDialog";
+import { ShoppingDialog } from "./ShoppingDialog";
 import { PlanDialog, mealKey } from "./PlanDialog";
 import { fromDay } from "../lib/dates";
 import { Dropdown as Floating } from "./pickers";
-import { Calendar, CircleCheck, Clock, ExternalLink, Flame, ListTodo, Minus, MoreHorizontal, Pencil, Plus, Printer, Share, Square, SquareCheck, Trash, Users } from "./icons";
+import { Calendar, CircleCheck, Clock, ExternalLink, Flame, ListTodo, Minus, MoreHorizontal, Pencil, Plus, Printer, Share, ShoppingBasket, Square, SquareCheck, Trash, Users } from "./icons";
 import { FavoriteButton } from "./RecipesPage";
 import { DietLabels, EquipmentList, RecipeImage, SourceIcon, SourceList, Stars } from "./recipe-bits";
 import { Toolbar } from "./Toolbar";
 
 export function RecipePage({ id }: { id: string }) {
   const { t, f, settings } = useSettings();
-  const { navigate, openEditor, reloadRecipes, shared, reloadShared, openSettings } = useApp();
+  const { navigate, openEditor, reloadRecipes, shared, reloadShared, openSettings, server } = useApp();
   const toast = useToast();
   const req = useApi<Recipe>(`/app/recipes/${id}`);
   const r = req.data;
@@ -30,6 +31,7 @@ export function RecipePage({ id }: { id: string }) {
   const [addingSource, setAddingSource] = useState(false);
   const [sharing, setSharing] = useState(false);
   const [planning, setPlanning] = useState(false);
+  const [shopping, setShopping] = useState(false);
   const [editingPlan, setEditingPlan] = useState<RecipePlan | null>(null);
 
   // Opening a recipe someone sent you marks it as seen.
@@ -305,6 +307,12 @@ export function RecipePage({ id }: { id: string }) {
                     )}
                   </ul>
                 )}
+                {r.ingredients.some((l) => !isHeading(l)) && (
+                  <button className="text-button export-ingredients" onClick={() => setShopping(true)}>
+                    <ShoppingBasket size={14} />
+                    {t("exportIngredients")}
+                  </button>
+                )}
               </section>
 
               <section className="recipe-steps">
@@ -364,6 +372,17 @@ export function RecipePage({ id }: { id: string }) {
         />
       )}
       {sharing && r && <ShareDialog recipe={r} onClose={() => setSharing(false)} onChanged={req.reload} />}
+      {shopping && r && (
+        <ShoppingDialog
+          basketUrl={server?.basketUrl ?? null}
+          title={r.title}
+          url={location.origin + location.pathname}
+          ingredients={r.ingredients}
+          servings={servings}
+          baseServings={r.servings}
+          onClose={() => setShopping(false)}
+        />
+      )}
       {deleting && r && (
         <ConfirmDialog
           title={t("deleteRecipe")}

@@ -2,7 +2,7 @@
 
 import { Hono, type Context } from "hono";
 import { sql } from "./db.ts";
-import { SESSION_MAX_DAYS, APP_VERSION, IMAGE_MAX_BYTES, IMPORT_ENABLED, UPDATE_CHECK, oidc } from "./config.ts";
+import { SESSION_MAX_DAYS, APP_VERSION, BASKET_URL, IMAGE_MAX_BYTES, IMPORT_ENABLED, UPDATE_CHECK, oidc } from "./config.ts";
 import { requireAdmin, requireUser, signOutEverywhere, type AppEnv } from "./auth.ts";
 import { DURATIONS, TOO_RECENT, canRevoke, isDuration, rememberDays, sessionExpiry } from "./sessions.ts";
 import { randomToken, sha256 } from "./crypto.ts";
@@ -572,7 +572,7 @@ api.post("/sessions/revoke-others", async (c) => {
 
 // --- Server ---
 
-api.get("/server", (c) => c.json({ oidc: oidc ? { name: oidc.name } : null, version: APP_VERSION, importEnabled: IMPORT_ENABLED }));
+api.get("/server", (c) => c.json({ oidc: oidc ? { name: oidc.name } : null, version: APP_VERSION, importEnabled: IMPORT_ENABLED, basketUrl: BASKET_URL }));
 
 /** Whether a newer release is out. `?refresh=1` skips the cache (the "Check for updates" button). */
 api.get("/updates", async (c) => {
