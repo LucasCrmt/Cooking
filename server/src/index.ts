@@ -50,6 +50,8 @@ app.use(
       baseUri: ["'self'"],
     },
     referrerPolicy: "strict-origin-when-cross-origin",
+    // Keeps hold of the Basket tab it opens, to send it the next ingredients and bring it forward.
+    crossOriginOpenerPolicy: "same-origin-allow-popups",
   }),
 );
 // A photo upload travels as base64 inside JSON (a third larger than the file).

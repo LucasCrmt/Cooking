@@ -4,6 +4,9 @@
 // Basket is opened at <BASKET_URL>/#import=<base64url JSON>: the fragment never reaches a server,
 // and the two apps need no shared account or API. Basket shows the items again, with their aisle,
 // before adding them.
+//
+// It always opens in the tab named "basket": when Basket is already open there, that tab gets the
+// ingredients and comes forward, rather than a new tab each time.
 
 import { useMemo, useState } from "react";
 import { useSettings } from "../lib/settings";
@@ -131,7 +134,9 @@ export function ShoppingDialog({
             disabled={items.length === 0}
             onClick={() => {
               const data = encode({ v: 1, title, url, servings, lines: chosen });
-              window.open(`${basketUrl}/#import=${data}`, "basket");
+              // A tab's name outlives going from Basket to Cooking in it: this one isn't Basket's.
+              if (window.name === "basket") window.name = "";
+              window.open(`${basketUrl}/#import=${data}`, "basket")?.focus();
               onClose();
             }}
           >
