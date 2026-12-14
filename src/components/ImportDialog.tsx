@@ -2,13 +2,12 @@
 // description) or from text (an Instagram or TikTok caption, a message from a friend), which the
 // server splits into ingredients and steps. Either way you get a draft to save as is or check first.
 
+import { Dialog, Spinner, useToast, Clock, Copy, Download, FileText, ImageIcon, Info, LinkIcon, Users } from "@paulbayfield/ui";
 import { useEffect, useRef, useState } from "react";
 import { api, ApiError, type ImportResult } from "../lib/api";
 import { useApp } from "../lib/app";
 import { useSettings } from "../lib/settings";
 import { recipeTemplate, aiPrompt } from "../lib/template";
-import { Dialog, Spinner, useToast } from "./common";
-import { Clock, Copy, Download, FileText, ImageIcon, Info, LinkIcon, Users } from "./icons";
 import { SourceIcon } from "./recipe-bits";
 
 type Mode = "link" | "text";

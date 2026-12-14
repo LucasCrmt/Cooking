@@ -3,7 +3,7 @@
 import { dietName, suits } from "./diets";
 import type { RecipeFields, RecipeSummary } from "./api";
 import type { ListName } from "./router";
-import type { Lang } from "./i18n";
+import type { Lang } from "@paulbayfield/ui";
 
 const FRACTIONS: Record<string, number> = { "½": 0.5, "¼": 0.25, "¾": 0.75, "⅓": 1 / 3, "⅔": 2 / 3, "⅛": 0.125 };
 const NICE: [number, string][] = [

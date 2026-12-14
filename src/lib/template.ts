@@ -2,7 +2,7 @@
 // of a recipe has its place (the server reads it in server/src/template.ts). Fill it in by hand, or
 // copy the prompt and give it to an AI with a recipe: its answer pastes straight back in.
 
-import type { Lang } from "./i18n";
+import type { Lang } from "@paulbayfield/ui";
 import { CATEGORIES, CUISINES } from "./recipes";
 import { EQUIPMENT } from "./equipment";
 

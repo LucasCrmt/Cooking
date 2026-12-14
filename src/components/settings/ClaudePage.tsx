@@ -1,13 +1,10 @@
 // Settings → Claude: access tokens for the MCP server, and how to connect Claude with one.
 // Claude can then search the cookbook, read recipes and add new ones while you chat.
 
+import { invalidate, useApi, ConfirmDialog, CopyButton, useToast, Plus, PageHeader } from "@paulbayfield/ui";
 import { useState } from "react";
 import { api } from "../../lib/api";
-import { invalidate, useApi } from "../../lib/hooks";
 import { useSettings } from "../../lib/settings";
-import { ConfirmDialog, CopyButton, useToast } from "../common";
-import { Plus } from "../icons";
-import { PageHeader } from "./common";
 
 interface Token {
   id: string;
@@ -92,7 +89,7 @@ export function ClaudePage() {
                   <span>
                     {tok.name} <span className="muted small">…{tok.hint}</span>
                   </span>
-                  <span className="small muted">{tok.lastUsedAt ? t("lastActiveAt", { when: f.relative(tok.lastUsedAt, t) }) : t("claudeNeverUsed")}</span>
+                  <span className="small muted">{tok.lastUsedAt ? t("lastActiveAt", { when: f.relative(tok.lastUsedAt) }) : t("claudeNeverUsed")}</span>
                 </div>
                 <button className="text-button danger" onClick={() => setRevoking(tok)}>
                   {t("claudeRevoke")}

@@ -1,7 +1,7 @@
 // The diets a recipe can suit, by key (the server stores keys: see server/src/diets.ts), with their
 // names in each language.
 
-import type { Lang } from "./i18n";
+import type { Lang } from "@paulbayfield/ui";
 
 export const DIETS: { key: string; fr: string; en: string }[] = [
   { key: "vegetarian", fr: "Végétarien", en: "Vegetarian" },

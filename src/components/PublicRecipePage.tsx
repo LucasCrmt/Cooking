@@ -1,11 +1,11 @@
 // A recipe opened from its public link (/s/<token>): read-only, no account, no app around it.
 // Servings still rescale the quantities and the checklists still work: it's for cooking.
 
+import { ChefHat, Clock, Minus, Plus, Users } from "@paulbayfield/ui";
 import { useEffect, useState } from "react";
 import { api, type PublicRecipe } from "../lib/api";
 import { headingText, isHeading, totalOf } from "../lib/recipes";
 import { useSettings } from "../lib/settings";
-import { ChefHat, Clock, Minus, Plus, Users } from "./icons";
 import { DietLabels, EquipmentList, RecipeImage, SourceList } from "./recipe-bits";
 import { Ingredient, StepList, toggle } from "./RecipePage";
 

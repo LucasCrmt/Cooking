@@ -1,11 +1,11 @@
-// UI strings (English / French) and number, date and duration formats.
+// Cooking's strings (English / French), added to the shared ones from @paulbayfield/ui.
+
+import type { Translate as SharedTranslate, UiStringKey } from "@paulbayfield/ui";
+import type { useSettings } from "./settings";
 
 const en = {
   appName: "Cooking",
   signInTagline: "Your household cookbook: recipes from anywhere, ready to cook.",
-  signInWith: "Sign in with {name}",
-  devSignIn: "Development sign-in",
-  loading: "Loading…",
   // Navigation
   recipes: "Recipes",
   allRecipes: "All recipes",
@@ -14,14 +14,7 @@ const en = {
   categories: "Categories",
   cuisines: "Cuisines",
   tags: "Tags",
-  pages: "Pages",
-  settings: "Settings",
-  search: "Search",
   searchPlaceholder: "Search recipes, ingredients, tags, settings…",
-  noResults: "No results",
-  toggleSidebar: "Toggle sidebar",
-  togglePanel: "Toggle side panel",
-  signOut: "Sign out",
   // List
   filterRecipes: "Search for a recipe…",
   view: "View",
@@ -147,52 +140,12 @@ const en = {
   reviewFirst: "Review first",
   recipeImported: "Recipe imported",
   // Settings
-  profile: "Profile",
-  profileHint: "Your account comes from {name}.",
-  username: "Username",
-  nameLabel: "Name",
-  emailLabel: "Email",
-  identityLocked: "Comes from {name}; an admin can change it.",
-  deleteAccount: "Delete account",
   deleteAccountHint: "Signs you out and deletes your account, favourites and ratings. The recipes you added stay in the household cookbook.",
-  preferences: "Preferences",
-  preferencesHint: "Stored on this device.",
-  appearance: "Appearance",
-  themeSystem: "System",
-  themeLight: "Light",
-  themeDark: "Dark",
-  themeRosepine: "Rosé Pine",
-  themeRosepineDawn: "Rosé Pine Dawn",
-  manageThemes: "Create and edit themes",
-  manageThemesHint: "Your own themes are made on prefs.bayfield.dev and show up in every app.",
-  languageLabel: "Language",
-  prefsTitle: "Shared with my other apps",
-  prefsLabel: "Theme and language",
-  prefsHint: "Follow what you choose in any bayfield.dev app, here and on your other devices.",
-  prefsConnected: "Synced with prefs.bayfield.dev as {email}.",
-  prefsApprove: "Approve it in the browser that just opened, then come back here.",
-  prefsOffline: "prefs.bayfield.dev can't be reached right now: changes will be sent later.",
-  prefsConnect: "Connect",
-  prefsDisconnect: "Disconnect",
-  automatic: "Automatic",
   inTheKitchen: "In the kitchen",
   keepAwake: "Keep the screen on",
   keepAwakeHint: "While a recipe is open, so it doesn't lock with floury hands.",
   checklists: "Tick off as you go",
   checklistsHint: "Click an ingredient or a step to mark it done.",
-  security: "Security",
-  securityHint: "You sign in with {name}; passwords and two-factor authentication are managed there.",
-  sessions: "Signed-in devices",
-  thisDevice: "This device",
-  lastActiveAt: "Active {when}",
-  signOutDevice: "Sign out",
-  sessionsProtected: "A session opened less than 72 hours ago can't sign out older ones. Use one of your older devices, or try again later.",
-  sessionDuration: "Stay signed in on this device",
-  sessionDurationHint: "How long without activity before signing in again, up to {days} days after signing in. Pick a short duration on a shared computer.",
-  sessionDay: "{count} day",
-  sessionDays: "{count} days",
-  signOutOthers: "Sign out all other devices",
-  data: "Data",
   dataHint: "Getting recipes in, and taking them with you.",
   importFromSites: "Import from other sites",
   bookmarklet: "Bookmarklet",
@@ -204,17 +157,11 @@ const en = {
   exportAll: "The whole cookbook",
   exportMine: "Recipes I added",
   exportHint: "{n} recipes as JSON (photos left out).",
-  shortcuts: "Shortcuts",
-  scSearch: "Search",
   scImport: "Import a recipe",
   scNew: "New recipe",
   scEdit: "Edit the recipe",
   scFavorite: "Favourite the recipe",
-  scSidebar: "Toggle sidebar",
-  scPanel: "Toggle side panel",
   scSave: "Save the recipe",
-  scClose: "Close / cancel",
-  users: "Users",
   usersHint: "Everyone who can sign in. Accounts are created at first sign-in through single sign-on.",
   you: "You",
   admin: "Admin",
@@ -222,48 +169,13 @@ const en = {
   pendingHint: "Claimed by the first sign-in with this email or username.",
   lastSeen: "seen {when}",
   neverSeen: "never signed in",
-  editUser: "Edit",
   makeAdmin: "Make admin",
   removeAdmin: "Remove admin",
   signOutEverywhere: "Sign out everywhere",
   deleteUser: "Delete user",
   deleteUserConfirm: "Delete {name}'s account? Their recipes stay in the cookbook.",
-  newUser: "New user",
-  newUserHint: "They sign in with {name}: the account is claimed by the first sign-in with this email or username.",
-  displayName: "Display name",
-  userCreated: "User created",
-  about: "About",
   aboutText: "A self-hosted household cookbook. Same header, sidebar, side panel and settings as Calendar, Notes and DevTime.",
-  version: "Version {version}",
-  updates: "Updates",
-  updateShort: "Update",
-  updateAvailable: "Version {version} is out.",
-  updateHowTo: "Pull the new image and restart the container.",
-  upToDate: "You're up to date.",
-  noReleases: "No release published yet.",
-  checkingUpdates: "Checking…",
-  updateCheckFailed: "Couldn't check for updates.",
-  updateCheckOff: "Update checks are turned off on this server.",
-  lastChecked: "checked {when}",
-  checkForUpdates: "Check for updates",
-  whatsNew: "What's new",
-  allVersions: "All versions",
-  releaseNotes: "Release notes",
-  sourceCode: "Source code",
   // Common
-  save: "Save",
-  saved: "Saved",
-  cancel: "Cancel",
-  close: "Close",
-  delete: "Delete",
-  create: "Create",
-  copy: "Copy",
-  copied: "Copied",
-  typeToConfirm: "Type {word} to confirm",
-  justNow: "just now",
-  minutesAgo: "{n} min ago",
-  hoursAgo: "{n} h ago",
-  daysAgo: "{n} days ago",
   // Claude (MCP)
   claude: "Claude",
   claudeHint: "Connect Claude to the cookbook (MCP): ask it for a recipe with leeks, have it add the one you just found, or turn a video into a recipe while you chat.",
@@ -377,9 +289,6 @@ export type StringKey = keyof typeof en;
 const fr: Record<StringKey, string> = {
   appName: "Cooking",
   signInTagline: "Le livre de cuisine de la maison : des recettes de partout, prêtes à cuisiner.",
-  signInWith: "Se connecter avec {name}",
-  devSignIn: "Connexion de développement",
-  loading: "Chargement…",
   recipes: "Recettes",
   allRecipes: "Toutes les recettes",
   favorites: "Favoris",
@@ -387,14 +296,7 @@ const fr: Record<StringKey, string> = {
   categories: "Catégories",
   cuisines: "Cuisines",
   tags: "Étiquettes",
-  pages: "Pages",
-  settings: "Paramètres",
-  search: "Rechercher",
   searchPlaceholder: "Rechercher une recette, un ingrédient, une étiquette, un réglage…",
-  noResults: "Aucun résultat",
-  toggleSidebar: "Afficher/masquer la barre latérale",
-  togglePanel: "Afficher/masquer le panneau",
-  signOut: "Se déconnecter",
   filterRecipes: "Rechercher une recette…",
   view: "Affichage",
   viewGrid: "Grille de photos",
@@ -515,52 +417,12 @@ const fr: Record<StringKey, string> = {
   openIt: "L'ouvrir",
   reviewFirst: "Vérifier d'abord",
   recipeImported: "Recette importée",
-  profile: "Profil",
-  profileHint: "Votre compte vient de {name}.",
-  username: "Nom d'utilisateur",
-  nameLabel: "Nom",
-  emailLabel: "E-mail",
-  identityLocked: "Vient de {name} ; un administrateur peut le modifier.",
-  deleteAccount: "Supprimer le compte",
   deleteAccountHint: "Vous déconnecte et supprime votre compte, vos favoris et vos notes. Les recettes que vous avez ajoutées restent dans le livre de la maison.",
-  preferences: "Préférences",
-  preferencesHint: "Enregistrées sur cet appareil.",
-  appearance: "Apparence",
-  themeSystem: "Système",
-  themeLight: "Clair",
-  themeDark: "Sombre",
-  themeRosepine: "Rosé Pine",
-  themeRosepineDawn: "Rosé Pine Dawn",
-  manageThemes: "Créer et modifier des thèmes",
-  manageThemesHint: "Vos propres thèmes se créent sur prefs.bayfield.dev et apparaissent dans toutes les applications.",
-  languageLabel: "Langue",
-  prefsTitle: "Partagé avec mes autres applications",
-  prefsLabel: "Thème et langue",
-  prefsHint: "Suivre ce que vous choisissez dans n'importe quelle application bayfield.dev, ici et sur vos autres appareils.",
-  prefsConnected: "Synchronisé avec prefs.bayfield.dev en tant que {email}.",
-  prefsApprove: "Validez dans le navigateur qui vient de s'ouvrir, puis revenez ici.",
-  prefsOffline: "prefs.bayfield.dev est injoignable pour l'instant : les changements seront envoyés plus tard.",
-  prefsConnect: "Connecter",
-  prefsDisconnect: "Déconnecter",
-  automatic: "Automatique",
   inTheKitchen: "En cuisine",
   keepAwake: "Garder l'écran allumé",
   keepAwakeHint: "Pendant qu'une recette est ouverte, pour ne pas déverrouiller avec les mains pleines de farine.",
   checklists: "Cocher au fur et à mesure",
   checklistsHint: "Cliquez sur un ingrédient ou une étape pour le marquer comme fait.",
-  security: "Sécurité",
-  securityHint: "Vous vous connectez avec {name} : mots de passe et double authentification se gèrent là-bas.",
-  sessions: "Appareils connectés",
-  thisDevice: "Cet appareil",
-  lastActiveAt: "Actif {when}",
-  signOutDevice: "Déconnecter",
-  sessionsProtected: "Une session ouverte depuis moins de 72 heures ne peut pas déconnecter les plus anciennes. Utilisez l'un de vos appareils plus anciens, ou réessayez plus tard.",
-  sessionDuration: "Rester connecté sur cet appareil",
-  sessionDurationHint: "Durée sans activité avant de devoir se reconnecter, dans la limite de {days} jours après la connexion. Choisissez une durée courte sur un ordinateur partagé.",
-  sessionDay: "{count} jour",
-  sessionDays: "{count} jours",
-  signOutOthers: "Déconnecter tous les autres appareils",
-  data: "Données",
   dataHint: "Faire entrer des recettes, et les emporter.",
   importFromSites: "Importer depuis d'autres sites",
   bookmarklet: "Bookmarklet",
@@ -572,17 +434,11 @@ const fr: Record<StringKey, string> = {
   exportAll: "Tout le livre",
   exportMine: "Les recettes que j'ai ajoutées",
   exportHint: "{n} recettes en JSON (sans les photos).",
-  shortcuts: "Raccourcis",
-  scSearch: "Rechercher",
   scImport: "Importer une recette",
   scNew: "Nouvelle recette",
   scEdit: "Modifier la recette",
   scFavorite: "Mettre la recette en favori",
-  scSidebar: "Afficher/masquer la barre latérale",
-  scPanel: "Afficher/masquer le panneau",
   scSave: "Enregistrer la recette",
-  scClose: "Fermer / annuler",
-  users: "Utilisateurs",
   usersHint: "Tous ceux qui peuvent se connecter. Les comptes sont créés à la première connexion par l'authentification unique.",
   you: "Vous",
   admin: "Admin",
@@ -590,47 +446,12 @@ const fr: Record<StringKey, string> = {
   pendingHint: "Associé à la première connexion avec cet e-mail ou ce nom d'utilisateur.",
   lastSeen: "vu {when}",
   neverSeen: "jamais connecté",
-  editUser: "Modifier",
   makeAdmin: "Rendre admin",
   removeAdmin: "Retirer les droits d'admin",
   signOutEverywhere: "Déconnecter partout",
   deleteUser: "Supprimer l'utilisateur",
   deleteUserConfirm: "Supprimer le compte de {name} ? Ses recettes restent dans le livre.",
-  newUser: "Nouvel utilisateur",
-  newUserHint: "Il se connecte avec {name} : le compte est associé à la première connexion avec cet e-mail ou ce nom d'utilisateur.",
-  displayName: "Nom affiché",
-  userCreated: "Utilisateur créé",
-  about: "À propos",
   aboutText: "Un livre de cuisine auto-hébergé pour la maison. Même en-tête, barre latérale, panneau et réglages que Calendar, Notes et DevTime.",
-  version: "Version {version}",
-  updates: "Mises à jour",
-  updateShort: "Mise à jour",
-  updateAvailable: "La version {version} est sortie.",
-  updateHowTo: "Récupérez la nouvelle image et redémarrez le conteneur.",
-  upToDate: "Vous êtes à jour.",
-  noReleases: "Aucune version publiée pour l'instant.",
-  checkingUpdates: "Vérification…",
-  updateCheckFailed: "Impossible de vérifier les mises à jour.",
-  updateCheckOff: "La vérification des mises à jour est désactivée sur ce serveur.",
-  lastChecked: "vérifié {when}",
-  checkForUpdates: "Rechercher des mises à jour",
-  whatsNew: "Nouveautés",
-  allVersions: "Toutes les versions",
-  releaseNotes: "Notes de version",
-  sourceCode: "Code source",
-  save: "Enregistrer",
-  saved: "Enregistré",
-  cancel: "Annuler",
-  close: "Fermer",
-  delete: "Supprimer",
-  create: "Créer",
-  copy: "Copier",
-  copied: "Copié",
-  typeToConfirm: "Tapez {word} pour confirmer",
-  justNow: "à l'instant",
-  minutesAgo: "il y a {n} min",
-  hoursAgo: "il y a {n} h",
-  daysAgo: "il y a {n} jours",
   // Claude (MCP)
   claude: "Claude",
   claudeHint: "Connectez Claude au livre de recettes (MCP) : demandez-lui une recette avec des poireaux, faites-lui ajouter celle que vous venez de trouver, ou transformer une vidéo en recette en discutant.",
@@ -739,54 +560,9 @@ const fr: Record<StringKey, string> = {
   feedPublicNote: "Google lit l'adresse depuis internet : cela ne marche que si Cooking est joignable à son adresse publique.",
 };
 
-export type Lang = "en" | "fr";
-export type Translate = (key: StringKey, vars?: Record<string, string | number>) => string;
+/** A string of this app's or a shared one. */
+export type AnyKey = StringKey | UiStringKey;
+export type Translate = SharedTranslate<AnyKey>;
+export type Formats = ReturnType<typeof useSettings>["f"];
 
-export function resolveLang(setting: "auto" | Lang): Lang {
-  if (setting !== "auto") return setting;
-  return navigator.language.toLowerCase().startsWith("fr") ? "fr" : "en";
-}
-
-export function makeT(lang: Lang): Translate {
-  const strings = lang === "fr" ? fr : en;
-  // "{n|personne|personnes}": the singular or plural by the number (French: 0 and 1 are singular).
-  const one = (n: number) => (lang === "fr" ? Math.abs(n) < 2 : n === 1);
-  return (key, vars) =>
-    strings[key]
-      .replace(/\{(\w+)\|([^|}]*)\|([^}]*)\}/g, (_, name: string, singular: string, plural: string) => (one(Number(vars?.[name])) ? singular : plural))
-      .replace(/\{(\w+)\}/g, (_, name: string) => String(vars?.[name] ?? `{${name}}`));
-}
-
-export type Formats = ReturnType<typeof makeFormats>;
-
-export function makeFormats(lang: Lang) {
-  const locale = lang === "fr" ? "fr-FR" : navigator.language.toLowerCase().startsWith("en") ? navigator.language : "en-GB";
-  const number = new Intl.NumberFormat(locale);
-  const decimal = new Intl.NumberFormat(locale, { maximumFractionDigits: 1 });
-  const mediumDate = new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", year: "numeric" });
-  const mediumDateTime = new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit" });
-
-  return {
-    locale,
-    number: (n: number) => number.format(n),
-    decimal: (n: number) => decimal.format(n),
-    /** "45 min", "1 h 30", "2 h". */
-    minutes(m: number): string {
-      if (m < 60) return `${m} min`;
-      const h = Math.floor(m / 60);
-      const rest = m % 60;
-      return rest ? `${h} h ${String(rest).padStart(2, "0")}` : `${h} h`;
-    },
-    mediumDate: (t: string | Date) => mediumDate.format(new Date(t)),
-    mediumDateTime: (t: string | Date) => mediumDateTime.format(new Date(t)),
-    /** "5 min ago", "3 days ago". */
-    relative(t: string | Date, tr: Translate): string {
-      const diff = (Date.now() - new Date(t).getTime()) / 1000;
-      if (diff < 60) return tr("justNow");
-      if (diff < 3600) return tr("minutesAgo", { n: Math.floor(diff / 60) });
-      if (diff < 86400) return tr("hoursAgo", { n: Math.floor(diff / 3600) });
-      if (diff < 30 * 86400) return tr("daysAgo", { n: Math.floor(diff / 86400) });
-      return mediumDate.format(new Date(t));
-    },
-  };
-}
+export const strings = { en, fr };

@@ -1,5 +1,6 @@
 // Small pieces shared by the recipe pages: photo (or its placeholder), stars, times.
 
+import { BookOpen, ChefHat, Instagram, LinkIcon, Star, Utensils, Video, Youtube } from "@paulbayfield/ui";
 import { useState, type CSSProperties } from "react";
 import { imageSrc } from "../lib/api";
 import { hueOf } from "../lib/recipes";
@@ -7,7 +8,6 @@ import { equipmentName, equipmentOrder } from "../lib/equipment";
 import { dietName, dietOrder } from "../lib/diets";
 import { useSettings } from "../lib/settings";
 import type { Source } from "../lib/api";
-import { BookOpen, ChefHat, Instagram, LinkIcon, Star, Utensils, Video, Youtube } from "./icons";
 
 /** The icon of a source: Instagram, YouTube, any other video, a web page, or a book/notebook. */
 export function SourceIcon({ kind, size = 14 }: { kind: Source["kind"]; size?: number }) {

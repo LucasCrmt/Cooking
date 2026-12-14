@@ -1,13 +1,10 @@
 // Settings → Data → Calendar: the planned recipes go to Google Calendar (or Apple Calendar,
 // Outlook), either as a file imported once or through a private address the calendar app follows.
 
+import { invalidate, useApi, CopyButton, Spinner, useToast, Download, Globe, Row } from "@paulbayfield/ui";
 import { useState } from "react";
 import { api } from "../../lib/api";
-import { invalidate, useApi } from "../../lib/hooks";
 import { useSettings } from "../../lib/settings";
-import { CopyButton, Spinner, useToast } from "../common";
-import { Download, Globe } from "../icons";
-import { Row } from "./common";
 
 export function CalendarFeed() {
   const { t, lang } = useSettings();

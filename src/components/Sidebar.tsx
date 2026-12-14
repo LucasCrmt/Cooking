@@ -1,20 +1,15 @@
-import { useMemo, useRef, type CSSProperties, type ReactNode } from "react";
+import { BookOpen, ChefHat, Heart, ListTodo, Share, Utensils } from "@paulbayfield/ui";
+import { useMemo, type ReactNode } from "react";
 import { useApp } from "../lib/app";
-import { blankRecipe, counts } from "../lib/recipes";
+import { counts } from "../lib/recipes";
 import type { ListName } from "../lib/router";
 import { useSettings } from "../lib/settings";
-import type { StringKey } from "../lib/i18n";
-import { BookOpen, ChefHat, Heart, ListTodo, PanelLeft, Plus, Search, Share, Utensils } from "./icons";
+import type { AnyKey as StringKey } from "../lib/i18n";
 
-
-const MIN_W = 200;
-const MAX_W = 480;
-const DEFAULT_W = 248;
-
-/** Same layout as Calendar's, Notes' and DevTime's sidebars: toggle and search on top, then the lists. */
-export function Sidebar() {
-  const { t, settings } = useSettings();
-  const { route, query, navigate, recipes, shared, toggleSidebar, openSearch, openEditor } = useApp();
+/** Cooking's rows in the shared sidebar: the lists, "Shared with me", then the categories. */
+export function CookingSidebar() {
+  const { t } = useSettings();
+  const { route, query, navigate, recipes, shared } = useApp();
   const newShared = (shared ?? []).filter((s) => !s.seenAt).length;
   const all = recipes ?? [];
   const categories = useMemo(() => counts(all, (r) => [r.category]), [all]);
@@ -29,21 +24,7 @@ export function Sidebar() {
   const filterActive = !!(query.category || query.tag);
 
   return (
-    <aside className="sidebar" style={{ "--sidebar-w": `${settings.sidebarWidth}px` } as CSSProperties}>
-      <ResizeHandle />
-      <div className="sidebar-top">
-        <button className="icon-button" title={`${t("toggleSidebar")} (Ctrl+B)`} aria-label={t("toggleSidebar")} onClick={toggleSidebar}>
-          <PanelLeft />
-        </button>
-        <div className="toolbar-spacer" />
-        <button className="icon-button" title={`${t("newRecipe")} (N)`} aria-label={t("newRecipe")} onClick={() => openEditor({ initial: blankRecipe() })}>
-          <Plus />
-        </button>
-        <button className="icon-button" title={`${t("search")} (Ctrl+K)`} aria-label={t("search")} onClick={openSearch}>
-          <Search />
-        </button>
-      </div>
-
+    <>
       <nav className="sidebar-nav">
         {nav.map(([name, label, icon, n]) => (
           <button key={name} className={`sidebar-row${list === name && !filterActive ? " active" : ""}`} onClick={() => navigate({ name })}>
@@ -79,40 +60,6 @@ export function Sidebar() {
           </div>
         )}
       </div>
-    </aside>
-  );
-}
-
-/** Drag the right edge to resize; double-click to reset. */
-function ResizeHandle() {
-  const { update } = useSettings();
-  const drag = useRef<{ x: number; w: number; aside: HTMLElement } | null>(null);
-  const clamp = (w: number) => Math.round(Math.min(MAX_W, Math.max(MIN_W, w)));
-  return (
-    <div
-      className="sidebar-resize"
-      role="separator"
-      aria-orientation="vertical"
-      onPointerDown={(e) => {
-        if (e.button !== 0) return;
-        const aside = e.currentTarget.parentElement!;
-        drag.current = { x: e.clientX, w: aside.getBoundingClientRect().width, aside };
-        e.currentTarget.setPointerCapture(e.pointerId);
-        document.documentElement.classList.add("resizing-sidebar");
-        e.preventDefault();
-      }}
-      onPointerMove={(e) => {
-        const d = drag.current;
-        if (d) d.aside.style.setProperty("--sidebar-w", `${clamp(d.w + e.clientX - d.x)}px`);
-      }}
-      onPointerUp={(e) => {
-        const d = drag.current;
-        if (!d) return;
-        drag.current = null;
-        document.documentElement.classList.remove("resizing-sidebar");
-        update({ sidebarWidth: clamp(d.w + e.clientX - d.x) });
-      }}
-      onDoubleClick={() => update({ sidebarWidth: DEFAULT_W })}
-    />
+    </>
   );
 }

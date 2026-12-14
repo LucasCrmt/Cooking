@@ -1,13 +1,11 @@
 // Sharing a recipe: send it to people in the household (it lands in their "Shared with me", with
 // your note), or turn on a public link for anyone else (read-only, no account needed).
 
+import { invalidate, useApi, Avatar, CopyButton, Dialog, Spinner, useToast, Globe, Share } from "@paulbayfield/ui";
 import { useState } from "react";
 import { api, type Person, type Recipe } from "../lib/api";
 import { useApp } from "../lib/app";
-import { invalidate, useApi } from "../lib/hooks";
 import { useSettings } from "../lib/settings";
-import { Avatar, CopyButton, Dialog, Spinner, useToast } from "./common";
-import { Globe, Share } from "./icons";
 
 export function ShareDialog({ recipe, onClose, onChanged }: { recipe: Recipe; onClose: () => void; onChanged: () => void }) {
   const { t } = useSettings();

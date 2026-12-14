@@ -1,26 +1,23 @@
 // One recipe, laid out for cooking: photo and facts on top, then ingredients (scaled to the
 // servings you pick, ticked off as you go) beside the steps. The screen stays on while it's open.
 
+import { useApi, ConfirmDialog, Dialog, useToast, Floating, Calendar, CircleCheck, Clock, ExternalLink, Flame, ListTodo, Minus, MoreHorizontal, Pencil, Plus, Printer, Share, ShoppingBasket, Square, SquareCheck, Trash, Users, ToolbarExtras, useShell } from "@paulbayfield/ui";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { api, imageSrc, type Recipe, type RecipePlan } from "../lib/api";
 import { useApp } from "../lib/app";
-import { useApi } from "../lib/hooks";
 import { headingText, isHeading, scaleIngredient, totalOf } from "../lib/recipes";
 import { useSettings } from "../lib/settings";
-import { ConfirmDialog, Dialog, useToast } from "./common";
 import { ShareDialog } from "./ShareDialog";
 import { ShoppingDialog } from "./ShoppingDialog";
 import { PlanDialog, mealKey } from "./PlanDialog";
 import { fromDay } from "../lib/dates";
-import { Dropdown as Floating } from "./pickers";
-import { Calendar, CircleCheck, Clock, ExternalLink, Flame, ListTodo, Minus, MoreHorizontal, Pencil, Plus, Printer, Share, ShoppingBasket, Square, SquareCheck, Trash, Users } from "./icons";
 import { FavoriteButton } from "./RecipesPage";
 import { DietLabels, EquipmentList, RecipeImage, SourceIcon, SourceList, Stars } from "./recipe-bits";
-import { Toolbar } from "./Toolbar";
 
 export function RecipePage({ id }: { id: string }) {
   const { t, f, settings } = useSettings();
-  const { navigate, openEditor, reloadRecipes, shared, reloadShared, openSettings, server } = useApp();
+  const { navigate, openEditor, reloadRecipes, shared, reloadShared, server } = useApp();
+  const { openSettings } = useShell();
   const toast = useToast();
   const req = useApi<Recipe>(`/app/recipes/${id}`);
   const r = req.data;
@@ -115,15 +112,13 @@ export function RecipePage({ id }: { id: string }) {
   if (req.error && !r) {
     return (
       <>
-        <Toolbar title={t("recipes")} />
-        <div className="content">
-          <div className="page">
-            <div className="empty-state">
-              <p className="muted">{req.error}</p>
-              <button className="text-button" onClick={() => navigate({ name: "recipes" })}>
-                {t("backToRecipes")}
-              </button>
-            </div>
+        <ToolbarExtras title={t("recipes")} />
+        <div className="page">
+          <div className="empty-state">
+            <p className="muted">{req.error}</p>
+            <button className="text-button" onClick={() => navigate({ name: "recipes" })}>
+              {t("backToRecipes")}
+            </button>
           </div>
         </div>
       </>
@@ -135,7 +130,7 @@ export function RecipePage({ id }: { id: string }) {
 
   return (
     <>
-      <Toolbar
+      <ToolbarExtras
         loading={req.loading && !r}
         title={
           <>
@@ -167,201 +162,199 @@ export function RecipePage({ id }: { id: string }) {
             <MoreMenu recipe={r} onDelete={() => setDeleting(true)} />
           </>
         )}
-      </Toolbar>
-      <div className="content">
-        {!r ? (
-          <div className="page">
-            <div className="skeleton" style={{ height: 320 }} />
-          </div>
-        ) : (
-          <div className="page recipe-page">
-            <header className="recipe-hero">
-              <RecipeImage recipe={r} className="hero" />
-              <div className="recipe-hero-text">
-                {(r.category || r.cuisine) && <div className="recipe-kicker">{[r.category, r.cuisine].filter(Boolean).join(" · ")}</div>}
-                <h1>{r.title}</h1>
-                {r.description && <p className="recipe-description">{r.description}</p>}
-                <DietLabels keys={r.diets} onPick={(key) => navigate({ name: "recipes" }, { diet: key })} />
-                <div className="recipe-facts">
-                  {total !== null && (
-                    <span className="fact">
-                      <Clock size={15} />
-                      <span>
-                        <b>{f.minutes(total)}</b>
-                        {(r.prepMinutes || r.cookMinutes) && (
-                          <span className="muted small">
-                            {[r.prepMinutes && `${t("prep")} ${f.minutes(r.prepMinutes)}`, r.cookMinutes && `${t("cook")} ${f.minutes(r.cookMinutes)}`].filter(Boolean).join(" · ")}
-                          </span>
-                        )}
-                      </span>
+      </ToolbarExtras>
+      {!r ? (
+        <div className="page">
+          <div className="skeleton" style={{ height: 320 }} />
+        </div>
+      ) : (
+        <div className="page recipe-page">
+          <header className="recipe-hero">
+            <RecipeImage recipe={r} className="hero" />
+            <div className="recipe-hero-text">
+              {(r.category || r.cuisine) && <div className="recipe-kicker">{[r.category, r.cuisine].filter(Boolean).join(" · ")}</div>}
+              <h1>{r.title}</h1>
+              {r.description && <p className="recipe-description">{r.description}</p>}
+              <DietLabels keys={r.diets} onPick={(key) => navigate({ name: "recipes" }, { diet: key })} />
+              <div className="recipe-facts">
+                {total !== null && (
+                  <span className="fact">
+                    <Clock size={15} />
+                    <span>
+                      <b>{f.minutes(total)}</b>
+                      {(r.prepMinutes || r.cookMinutes) && (
+                        <span className="muted small">
+                          {[r.prepMinutes && `${t("prep")} ${f.minutes(r.prepMinutes)}`, r.cookMinutes && `${t("cook")} ${f.minutes(r.cookMinutes)}`].filter(Boolean).join(" · ")}
+                        </span>
+                      )}
                     </span>
-                  )}
-                  {r.servings && servings && (
-                    <span className="fact">
-                      <Users size={15} />
-                      <span className="servings">
-                        <button className="icon-button small" aria-label={t("fewer")} disabled={servings <= 1} onClick={() => setServings(servings - 1)}>
-                          <Minus size={14} />
-                        </button>
-                        <b className="tabular">{servings}</b>
-                        <button className="icon-button small" aria-label={t("more")} disabled={servings >= 100} onClick={() => setServings(servings + 1)}>
-                          <Plus size={14} />
-                        </button>
-                        <span className="muted small">{r.servingsLabel || t("servings")}</span>
-                      </span>
-                    </span>
-                  )}
-                  {r.cookedCount > 0 && (
-                    <span className="fact">
-                      <Flame size={15} />
-                      <span className="muted small" title={r.cookedBy.join(", ")}>
-                        {t("cookedByPeople", { n: r.cookedCount })}
-                        {r.cookedBy.length > 0 && r.cookedBy.length <= 4 && ` · ${r.cookedBy.join(", ")}`}
-                      </span>
-                    </span>
-                  )}
-                </div>
-                <div className="recipe-actions">
-                  <Stars value={r.myRating} size={18} onRate={(stars) => void act("/rating", "PUT", { stars }, stars !== null && !r.lastCookedAt ? t("cookedSaved") : undefined)} />
-                  {r.ratingCount > 1 && r.rating && <span className="muted small">{t("averageOf", { avg: f.decimal(r.rating), n: r.ratingCount })}</span>}
-                  <div className="toolbar-spacer" />
-                  <button
-                    role="checkbox"
-                    aria-checked={r.todo}
-                    className={`text-button todo-toggle${r.todo ? " on" : ""}`}
-                    title={`${r.todo ? t("removeFromTodo") : t("addToTodo")} (T)`}
-                    onClick={toggleTodo}
-                  >
-                    {r.todo ? <SquareCheck size={15} /> : <Square size={15} />}
-                    {t("todoList")}
-                  </button>
-                  <button
-                    className={`text-button cooked-toggle${r.lastCookedAt ? " on" : ""}`}
-                    aria-pressed={!!r.lastCookedAt}
-                    title={`${r.lastCookedAt ? t("uncookIt") : t("iCookedIt")} (C)`}
-                    onClick={toggleCooked}
-                  >
-                    <CircleCheck size={15} />
-                    {r.lastCookedAt ? t("cookedByMe") : t("iCookedIt")}
-                  </button>
-                </div>
-                {r.wantedBy.length > 0 && (
-                  <p className="wanted-by small">
-                    <ListTodo size={14} />
-                    <span>{t("wantedBy", { names: listNames(r.wantedBy, t("and")), n: r.wantedBy.length })}</span>
-                  </p>
+                  </span>
                 )}
-                {r.equipment.length > 0 && <EquipmentList keys={r.equipment} onPick={(key) => navigate({ name: "recipes" }, { equipment: key })} />}
-                {r.tags.length > 0 && (
-                  <div className="tag-list">
-                    {r.tags.map((tag) => (
-                      <button key={tag} className="tag" onClick={() => navigate({ name: "recipes" }, { tag })}>
-                        #{tag}
+                {r.servings && servings && (
+                  <span className="fact">
+                    <Users size={15} />
+                    <span className="servings">
+                      <button className="icon-button small" aria-label={t("fewer")} disabled={servings <= 1} onClick={() => setServings(servings - 1)}>
+                        <Minus size={14} />
                       </button>
-                    ))}
-                  </div>
+                      <b className="tabular">{servings}</b>
+                      <button className="icon-button small" aria-label={t("more")} disabled={servings >= 100} onClick={() => setServings(servings + 1)}>
+                        <Plus size={14} />
+                      </button>
+                      <span className="muted small">{r.servingsLabel || t("servings")}</span>
+                    </span>
+                  </span>
                 )}
-                {(r.sources.length > 0 || r.canEdit) && (
-                  <div className="recipe-sources">
-                    <SourceList sources={r.sources} />
-                    {r.canEdit && (
-                      <button className="link-button small" onClick={() => setAddingSource(true)}>
-                        <Plus size={13} />
-                        {t("addSource")}
-                      </button>
-                    )}
-                  </div>
+                {r.cookedCount > 0 && (
+                  <span className="fact">
+                    <Flame size={15} />
+                    <span className="muted small" title={r.cookedBy.join(", ")}>
+                      {t("cookedByPeople", { n: r.cookedCount })}
+                      {r.cookedBy.length > 0 && r.cookedBy.length <= 4 && ` · ${r.cookedBy.join(", ")}`}
+                    </span>
+                  </span>
                 )}
               </div>
-            </header>
-
-            <div className="recipe-body">
-              <section className="recipe-ingredients">
-                <h2>
-                  {t("ingredients")}
-                  {factor !== 1 && (
-                    <button className="link-button small" onClick={() => setServings(r.servings)}>
-                      {t("resetServings")}
+              <div className="recipe-actions">
+                <Stars value={r.myRating} size={18} onRate={(stars) => void act("/rating", "PUT", { stars }, stars !== null && !r.lastCookedAt ? t("cookedSaved") : undefined)} />
+                {r.ratingCount > 1 && r.rating && <span className="muted small">{t("averageOf", { avg: f.decimal(r.rating), n: r.ratingCount })}</span>}
+                <div className="toolbar-spacer" />
+                <button
+                  role="checkbox"
+                  aria-checked={r.todo}
+                  className={`text-button todo-toggle${r.todo ? " on" : ""}`}
+                  title={`${r.todo ? t("removeFromTodo") : t("addToTodo")} (T)`}
+                  onClick={toggleTodo}
+                >
+                  {r.todo ? <SquareCheck size={15} /> : <Square size={15} />}
+                  {t("todoList")}
+                </button>
+                <button
+                  className={`text-button cooked-toggle${r.lastCookedAt ? " on" : ""}`}
+                  aria-pressed={!!r.lastCookedAt}
+                  title={`${r.lastCookedAt ? t("uncookIt") : t("iCookedIt")} (C)`}
+                  onClick={toggleCooked}
+                >
+                  <CircleCheck size={15} />
+                  {r.lastCookedAt ? t("cookedByMe") : t("iCookedIt")}
+                </button>
+              </div>
+              {r.wantedBy.length > 0 && (
+                <p className="wanted-by small">
+                  <ListTodo size={14} />
+                  <span>{t("wantedBy", { names: listNames(r.wantedBy, t("and")), n: r.wantedBy.length })}</span>
+                </p>
+              )}
+              {r.equipment.length > 0 && <EquipmentList keys={r.equipment} onPick={(key) => navigate({ name: "recipes" }, { equipment: key })} />}
+              {r.tags.length > 0 && (
+                <div className="tag-list">
+                  {r.tags.map((tag) => (
+                    <button key={tag} className="tag" onClick={() => navigate({ name: "recipes" }, { tag })}>
+                      #{tag}
+                    </button>
+                  ))}
+                </div>
+              )}
+              {(r.sources.length > 0 || r.canEdit) && (
+                <div className="recipe-sources">
+                  <SourceList sources={r.sources} />
+                  {r.canEdit && (
+                    <button className="link-button small" onClick={() => setAddingSource(true)}>
+                      <Plus size={13} />
+                      {t("addSource")}
                     </button>
                   )}
-                </h2>
-                {r.ingredients.length === 0 ? (
-                  <p className="muted small">{t("noIngredients")}</p>
-                ) : (
-                  <ul className="ingredient-list">
-                    {r.ingredients.map((line, i) =>
-                      isHeading(line) ? (
-                        <li key={i} className="list-heading">
-                          {headingText(line)}
-                        </li>
-                      ) : (
-                        <Ingredient
-                          key={i}
-                          line={line}
-                          factor={factor}
-                          checked={checked.has(i)}
-                          checkable={settings.checklists}
-                          onToggle={() => setChecked(toggle(checked, i))}
-                        />
-                      ),
-                    )}
-                  </ul>
-                )}
-                {r.ingredients.some((l) => !isHeading(l)) && (
-                  <button className="text-button export-ingredients" onClick={() => setShopping(true)}>
-                    <ShoppingBasket size={14} />
-                    {t("exportIngredients")}
+                </div>
+              )}
+            </div>
+          </header>
+
+          <div className="recipe-body">
+            <section className="recipe-ingredients">
+              <h2>
+                {t("ingredients")}
+                {factor !== 1 && (
+                  <button className="link-button small" onClick={() => setServings(r.servings)}>
+                    {t("resetServings")}
                   </button>
                 )}
-              </section>
+              </h2>
+              {r.ingredients.length === 0 ? (
+                <p className="muted small">{t("noIngredients")}</p>
+              ) : (
+                <ul className="ingredient-list">
+                  {r.ingredients.map((line, i) =>
+                    isHeading(line) ? (
+                      <li key={i} className="list-heading">
+                        {headingText(line)}
+                      </li>
+                    ) : (
+                      <Ingredient
+                        key={i}
+                        line={line}
+                        factor={factor}
+                        checked={checked.has(i)}
+                        checkable={settings.checklists}
+                        onToggle={() => setChecked(toggle(checked, i))}
+                      />
+                    ),
+                  )}
+                </ul>
+              )}
+              {r.ingredients.some((l) => !isHeading(l)) && (
+                <button className="text-button export-ingredients" onClick={() => setShopping(true)}>
+                  <ShoppingBasket size={14} />
+                  {t("exportIngredients")}
+                </button>
+              )}
+            </section>
 
-              <section className="recipe-steps">
-                <h2>{t("steps")}</h2>
-                {r.steps.length === 0 ? (
-                  <p className="muted small">{t("noSteps")}</p>
-                ) : (
-                  <StepList steps={r.steps} done={done} checkable={settings.checklists} onToggle={(i) => setDone(toggle(done, i))} />
-                )}
-                {r.notes && (
-                  <div className="recipe-notes">
-                    <h3>{t("notes")}</h3>
-                    <p>{r.notes}</p>
-                  </div>
-                )}
-                {r.plans.length > 0 && (
-                  <ul className="recipe-plans small">
-                    {r.plans.map((p) => {
-                      const meal = mealKey(p.meal);
-                      return (
-                        <li key={p.id}>
-                          <button className="link-button" title={t("changePlan")} onClick={() => setEditingPlan(p)}>
-                            <Calendar size={13} />
-                            {t("plannedOn", { day: new Intl.DateTimeFormat(f.locale, { weekday: "long", day: "numeric", month: "long" }).format(fromDay(p.day)) })}
-                            {meal && ` · ${t(meal).toLowerCase()}`}
-                          </button>
-                          {p.note && <span className="muted"> · {p.note}</span>}
-                        </li>
-                      );
-                    })}
-                    <li>
-                      <button className="link-button small muted-link" onClick={() => openSettings("data")}>
-                        {t("seeInGoogleCalendar")}
-                      </button>
-                    </li>
-                  </ul>
-                )}
-              </section>
-            </div>
-
-            <footer className="recipe-footer muted small">
-              {r.author && <span>{t("byAuthor", { name: r.author })}</span>}
-              <span>
-                {r.addedBy ? t("addedBy", { name: r.addedBy, when: f.relative(r.createdAt, t) }) : t("addedOn", { when: f.relative(r.createdAt, t) })}
-              </span>
-            </footer>
+            <section className="recipe-steps">
+              <h2>{t("steps")}</h2>
+              {r.steps.length === 0 ? (
+                <p className="muted small">{t("noSteps")}</p>
+              ) : (
+                <StepList steps={r.steps} done={done} checkable={settings.checklists} onToggle={(i) => setDone(toggle(done, i))} />
+              )}
+              {r.notes && (
+                <div className="recipe-notes">
+                  <h3>{t("notes")}</h3>
+                  <p>{r.notes}</p>
+                </div>
+              )}
+              {r.plans.length > 0 && (
+                <ul className="recipe-plans small">
+                  {r.plans.map((p) => {
+                    const meal = mealKey(p.meal);
+                    return (
+                      <li key={p.id}>
+                        <button className="link-button" title={t("changePlan")} onClick={() => setEditingPlan(p)}>
+                          <Calendar size={13} />
+                          {t("plannedOn", { day: new Intl.DateTimeFormat(f.locale, { weekday: "long", day: "numeric", month: "long" }).format(fromDay(p.day)) })}
+                          {meal && ` · ${t(meal).toLowerCase()}`}
+                        </button>
+                        {p.note && <span className="muted"> · {p.note}</span>}
+                      </li>
+                    );
+                  })}
+                  <li>
+                    <button className="link-button small muted-link" onClick={() => openSettings("data")}>
+                      {t("seeInGoogleCalendar")}
+                    </button>
+                  </li>
+                </ul>
+              )}
+            </section>
           </div>
-        )}
-      </div>
+
+          <footer className="recipe-footer muted small">
+            {r.author && <span>{t("byAuthor", { name: r.author })}</span>}
+            <span>
+              {r.addedBy ? t("addedBy", { name: r.addedBy, when: f.relative(r.createdAt) }) : t("addedOn", { when: f.relative(r.createdAt) })}
+            </span>
+          </footer>
+        </div>
+      )}
       {addingSource && r && <AddSourceDialog id={r.id} onClose={() => setAddingSource(false)} />}
       {planning && r && <PlanDialog recipe={r} onClose={() => setPlanning(false)} onSaved={req.reload} />}
       {editingPlan && r && (

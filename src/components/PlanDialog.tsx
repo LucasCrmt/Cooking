@@ -1,13 +1,13 @@
 // Planning a recipe: which day, which meal, a note (and which recipe, when none is given).
 // Also changes or removes an existing plan (plans are private: always your own).
 
+import { Dialog, Spinner, useToast } from "@paulbayfield/ui";
 import { useMemo, useState } from "react";
 import { api, type Plan } from "../lib/api";
 import { useApp } from "../lib/app";
 import { isDay, today } from "../lib/dates";
 import { useSettings } from "../lib/settings";
-import type { StringKey } from "../lib/i18n";
-import { Dialog, Spinner, useToast } from "./common";
+import type { AnyKey as StringKey } from "../lib/i18n";
 import { RecipeImage } from "./recipe-bits";
 
 export const MEALS: [string, StringKey][] = [

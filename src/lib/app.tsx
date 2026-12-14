@@ -1,10 +1,9 @@
 // What every page of the signed-in app can reach: the user, navigation, the cookbook, the editor.
+// The shell (sidebar, panel, search, settings) is @paulbayfield/ui's useShell().
 
 import { createContext, useContext } from "react";
 import type { Me, RecipeFields, RecipeSummary, ServerInfo, SharedItem } from "./api";
 import type { Route } from "./router";
-
-export type SettingsPage = "profile" | "preferences" | "security" | "data" | "claude" | "shortcuts" | "users" | "about";
 
 /** What the editor in the side panel is working on. */
 export interface EditorState {
@@ -31,14 +30,6 @@ export interface AppContextValue {
   /** What others sent you ("Shared with me"), newest first. */
   shared: SharedItem[] | undefined;
   reloadShared: () => void;
-  openSettings: (page?: SettingsPage) => void;
-  signOut: () => void;
-  sidebarVisible: boolean;
-  toggleSidebar: () => void;
-  /** The side panel on the right: filters, the recipe's details, or the editor. */
-  panelVisible: boolean;
-  togglePanel: () => void;
-  openSearch: () => void;
   openImport: (url?: string, text?: string) => void;
   editor: EditorState | null;
   openEditor: (state: EditorState) => void;

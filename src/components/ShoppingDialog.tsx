@@ -8,11 +8,10 @@
 // It always opens in the tab named "basket": when Basket is already open there, that tab gets the
 // ingredients and comes forward, rather than a new tab each time.
 
+import { Dialog, useToast, Copy, Minus, Plus } from "@paulbayfield/ui";
 import { useMemo, useState } from "react";
 import { useSettings } from "../lib/settings";
 import { headingText, isHeading, scaleIngredient } from "../lib/recipes";
-import { Dialog, useToast } from "./common";
-import { Copy, Minus, Plus } from "./icons";
 
 /** UTF-8 JSON as base64url (safe in a URL fragment). */
 function encode(data: unknown): string {

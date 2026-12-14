@@ -1,6 +1,7 @@
 // The cookbook: every recipe of a list (all, favourites, to do, not cooked yet), filtered by the query
 // string (search, category, tag, time) and shown as photo cards or a compact list.
 
+import { useToast, BookOpen, Clock, Download, Heart, LayoutGrid, List as ListIcon, Plus, Search, X, ToolbarExtras } from "@paulbayfield/ui";
 import { useMemo, type MouseEvent } from "react";
 import { api, type RecipeSummary } from "../lib/api";
 import { useApp } from "../lib/app";
@@ -8,11 +9,8 @@ import { blankRecipe, filterRecipes, totalOf } from "../lib/recipes";
 import { dietName } from "../lib/diets";
 import type { ListName } from "../lib/router";
 import { useSettings } from "../lib/settings";
-import type { StringKey } from "../lib/i18n";
-import { useToast } from "./common";
-import { BookOpen, Clock, Download, Heart, LayoutGrid, ListIcon, Plus, Search, X } from "./icons";
+import type { AnyKey as StringKey } from "../lib/i18n";
 import { DietLabels, RecipeImage, Stars } from "./recipe-bits";
-import { Toolbar } from "./Toolbar";
 
 const TITLES: Record<ListName, StringKey> = { recipes: "allRecipes", favorites: "favorites", todo: "todoList", untried: "untried" };
 
@@ -30,7 +28,7 @@ export function RecipesPage({ list }: { list: ListName }) {
 
   return (
     <>
-      <Toolbar title={query.category || (query.tag ? `#${query.tag}` : t(TITLES[list]))} loading={!recipes}>
+      <ToolbarExtras title={query.category || (query.tag ? `#${query.tag}` : t(TITLES[list]))} loading={!recipes}>
         <div className="search-field">
           <Search size={14} />
           <input
@@ -49,66 +47,64 @@ export function RecipesPage({ list }: { list: ListName }) {
             <ListIcon size={14} />
           </button>
         </div>
-      </Toolbar>
-      <div className="content">
-        <div className="page">
-          {chips.length > 0 && (
-            <div className="filter-bar">
-              {chips.map(([k, label]) => (
-                <span key={k} className="filter-chip">
-                  {label}
-                  <button className="icon-button small" aria-label={t("clearFilter")} onClick={() => setQuery({ [k]: undefined })}>
-                    <X size={12} />
-                  </button>
-                </span>
-              ))}
-              <span className="muted small">{t("recipeCount", { n: shown?.length ?? 0 })}</span>
-            </div>
-          )}
-          {!shown ? (
-            <div className="recipe-grid">
-              {Array.from({ length: 6 }, (_, i) => (
-                <div key={i} className="skeleton" style={{ height: 240 }} />
-              ))}
-            </div>
-          ) : recipes!.length === 0 ? (
-            <div className="empty-state">
-              <BookOpen size={32} />
-              <h2>{t("emptyCookbook")}</h2>
-              <p className="muted">{t("emptyCookbookHint")}</p>
-              <div className="empty-actions">
-                {server?.importEnabled !== false && (
-                  <button className="primary-button" onClick={() => openImport()}>
-                    <Download size={15} />
-                    {t("importRecipe")}
-                  </button>
-                )}
-                <button className="text-button" onClick={() => openEditor({ initial: blankRecipe() })}>
-                  <Plus size={15} />
-                  {t("newRecipe")}
+      </ToolbarExtras>
+      <div className="page">
+        {chips.length > 0 && (
+          <div className="filter-bar">
+            {chips.map(([k, label]) => (
+              <span key={k} className="filter-chip">
+                {label}
+                <button className="icon-button small" aria-label={t("clearFilter")} onClick={() => setQuery({ [k]: undefined })}>
+                  <X size={12} />
                 </button>
-              </div>
+              </span>
+            ))}
+            <span className="muted small">{t("recipeCount", { n: shown?.length ?? 0 })}</span>
+          </div>
+        )}
+        {!shown ? (
+          <div className="recipe-grid">
+            {Array.from({ length: 6 }, (_, i) => (
+              <div key={i} className="skeleton" style={{ height: 240 }} />
+            ))}
+          </div>
+        ) : recipes!.length === 0 ? (
+          <div className="empty-state">
+            <BookOpen size={32} />
+            <h2>{t("emptyCookbook")}</h2>
+            <p className="muted">{t("emptyCookbookHint")}</p>
+            <div className="empty-actions">
+              {server?.importEnabled !== false && (
+                <button className="primary-button" onClick={() => openImport()}>
+                  <Download size={15} />
+                  {t("importRecipe")}
+                </button>
+              )}
+              <button className="text-button" onClick={() => openEditor({ initial: blankRecipe() })}>
+                <Plus size={15} />
+                {t("newRecipe")}
+              </button>
             </div>
-          ) : shown.length === 0 ? (
-            <div className="empty-state">
-              <Search size={32} />
-              <p className="muted">{t("noMatch")}</p>
-            </div>
-          ) : settings.view === "list" ? (
-            <div className="recipe-list">
-              {shown.map((r) => (
-                <RecipeRow key={r.id} recipe={r} />
-              ))}
-            </div>
-          ) : (
-            <div className="recipe-grid">
-              {shown.map((r) => (
-                <RecipeCard key={r.id} recipe={r} />
-              ))}
-            </div>
-          )}
-          {shown && shown.length > 0 && <p className="muted small list-count">{t("recipeCount", { n: shown.length })}</p>}
-        </div>
+          </div>
+        ) : shown.length === 0 ? (
+          <div className="empty-state">
+            <Search size={32} />
+            <p className="muted">{t("noMatch")}</p>
+          </div>
+        ) : settings.view === "list" ? (
+          <div className="recipe-list">
+            {shown.map((r) => (
+              <RecipeRow key={r.id} recipe={r} />
+            ))}
+          </div>
+        ) : (
+          <div className="recipe-grid">
+            {shown.map((r) => (
+              <RecipeCard key={r.id} recipe={r} />
+            ))}
+          </div>
+        )}
+        {shown && shown.length > 0 && <p className="muted small list-count">{t("recipeCount", { n: shown.length })}</p>}
       </div>
     </>
   );

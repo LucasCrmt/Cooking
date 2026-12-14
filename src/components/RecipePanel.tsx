@@ -1,17 +1,15 @@
 // The side panel on the right (like Calendar's event panel). It shows one of three things:
 // the editor (adding or changing a recipe), the filters (on a list), or a recipe's details.
 
+import { useApi, useToast, Check, ChevronDown, Clipboard, ImageIcon, Plus, Trash, Upload, X, useShell } from "@paulbayfield/ui";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { api, type Recipe, type RecipeFields } from "../lib/api";
 import { useApp, type EditorState } from "../lib/app";
-import { useApi } from "../lib/hooks";
 import { CATEGORIES, CUISINES, counts, sourceLabel, type SortKey } from "../lib/recipes";
 import { EQUIPMENT, equipmentName, equipmentOrder } from "../lib/equipment";
 import { DIETS, dietName, suits } from "../lib/diets";
 import { useSettings } from "../lib/settings";
-import type { StringKey } from "../lib/i18n";
-import { useToast } from "./common";
-import { Check, ChevronDown, Clipboard, ImageIcon, Plus, Trash, Upload, X } from "./icons";
+import type { AnyKey as StringKey } from "../lib/i18n";
 import { SourceIcon, SourceList } from "./recipe-bits";
 
 export function RecipePanel() {
@@ -22,14 +20,14 @@ export function RecipePanel() {
 
 function PanelShell({ title, children, actions, wide }: { title: string; children: ReactNode; actions?: ReactNode; wide?: boolean }) {
   const { t } = useSettings();
-  const { togglePanel } = useApp();
+  const { closePanel } = useShell();
   return (
     <aside className={`panel${wide ? " wide" : ""}`}>
       <div className="panel-header">
         <span className="panel-label">{title}</span>
         <div className="toolbar-spacer" />
         {actions}
-        <button className="icon-button" aria-label={t("close")} title={`${t("close")} (Esc)`} onClick={togglePanel}>
+        <button className="icon-button" aria-label={t("close")} title={`${t("close")} (Esc)`} onClick={closePanel}>
           <X />
         </button>
       </div>

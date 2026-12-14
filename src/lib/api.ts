@@ -1,30 +1,6 @@
 // Talking to the Cooking server (same origin; Vite proxies /api in development).
 
-export class ApiError extends Error {
-  status: number;
-  /** The server's machine-readable reason, e.g. "needs_text". */
-  code?: string;
-  constructor(status: number, message: string, code?: string) {
-    super(message);
-    this.status = status;
-    this.code = code;
-  }
-}
-
-export async function api<T>(path: string, init?: { method?: string; body?: unknown }): Promise<T> {
-  const res = await fetch(`/api${path}`, {
-    method: init?.method ?? (init?.body !== undefined ? "POST" : "GET"),
-    headers: init?.body !== undefined ? { "Content-Type": "application/json" } : undefined,
-    body: init?.body !== undefined ? JSON.stringify(init.body) : undefined,
-    credentials: "same-origin",
-  });
-  if (!res.ok) {
-    const data = await res.json().catch(() => null);
-    if (res.status === 401 && !path.startsWith("/auth/")) window.dispatchEvent(new Event("cooking:signed-out"));
-    throw new ApiError(res.status, data?.error ?? `Request failed (${res.status})`, data?.code);
-  }
-  return res.status === 204 ? (undefined as T) : res.json();
-}
+export { api, ApiError } from "@paulbayfield/ui";
 
 // --- Types (mirroring the server) ---
 
@@ -35,24 +11,6 @@ export interface Me {
   isAdmin: boolean;
   ssoLinked: boolean;
   createdAt: string;
-}
-
-export interface AuthConfig {
-  oidc: { name: string } | null;
-  /** Local development sign-in (DEV_LOGIN_USER). */
-  dev: boolean;
-}
-
-/** GET /app/updates: whether a newer release is out on GitHub. */
-export interface UpdateStatus {
-  current: string;
-  latest: { version: string; url: string; publishedAt: string | null } | null;
-  available: boolean;
-  releasesUrl: string;
-  checkedAt: string | null;
-  /** UPDATE_CHECK=false on the server. */
-  disabled?: boolean;
-  error?: string;
 }
 
 export interface ServerInfo {
@@ -197,18 +155,6 @@ export interface SearchHit {
   title: string;
   /** The ingredient line that matched, if any. */
   match: string | null;
-}
-
-export interface Session {
-  /** Whether this session may sign that one out (a new one can't sign out older ones). */
-  revocable: boolean;
-  id: string;
-  method: string;
-  userAgent: string;
-  ip: string;
-  createdAt: string;
-  lastSeenAt: string;
-  current: boolean;
 }
 
 export interface AdminUser {

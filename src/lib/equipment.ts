@@ -1,7 +1,7 @@
 // The equipment a recipe can need, by key (the server stores keys: see server/src/equipment.ts),
 // with its name in each language. A value that isn't a key (typed by hand) shows as written.
 
-import type { Lang } from "./i18n";
+import type { Lang } from "@paulbayfield/ui";
 
 export const EQUIPMENT: { key: string; fr: string; en: string }[] = [
   { key: "oven", fr: "Four", en: "Oven" },
